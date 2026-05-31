@@ -1,0 +1,45 @@
+
+PLAY [NMAP scan targets] *******************************************************
+
+TASK [Install NMAP] ************************************************************
+changed: [10.0.22.3]
+ok: [10.0.22.4]
+
+TASK [Copy nmap targets list] **************************************************
+changed: [10.0.22.4]
+changed: [10.0.22.3]
+
+TASK [Run nmap] ****************************************************************
+changed: [10.0.22.4]
+changed: [10.0.22.3]
+
+TASK [Nmap output] *************************************************************
+ok: [10.0.22.3] => {
+    "msg": [
+        "# Nmap 7.94SVN scan initiated Sun May 31 23:46:01 2026 as: nmap -iL /home/runner/targets.txt -p 80 -oG -",
+        "Host: 184.27.2.83 (a184-27-2-83.deploy.static.akamaitechnologies.com)\tStatus: Up",
+        "Host: 184.27.2.83 (a184-27-2-83.deploy.static.akamaitechnologies.com)\tPorts: 80/open/tcp//http///",
+        "Host: 46.146.231.187 (lemonbro.ru)\tStatus: Up",
+        "Host: 46.146.231.187 (lemonbro.ru)\tPorts: 80/open/tcp//http///",
+        "Host: 65.61.137.117 ()\tStatus: Up",
+        "Host: 65.61.137.117 ()\tPorts: 80/open/tcp//http///",
+        "# Nmap done at Sun May 31 23:46:02 2026 -- 3 IP addresses (3 hosts up) scanned in 1.77 seconds"
+    ]
+}
+ok: [10.0.22.4] => {
+    "msg": [
+        "# Nmap 7.94SVN scan initiated Sun May 31 23:46:01 2026 as: nmap -iL /home/runner/targets.txt -p 80 -oG -",
+        "Host: 104.83.47.174 (a104-83-47-174.deploy.static.akamaitechnologies.com)\tStatus: Up",
+        "Host: 104.83.47.174 (a104-83-47-174.deploy.static.akamaitechnologies.com)\tPorts: 80/open/tcp//http///",
+        "Host: 46.146.231.187 (lemonbro.ru)\tStatus: Up",
+        "Host: 46.146.231.187 (lemonbro.ru)\tPorts: 80/open/tcp//http///",
+        "Host: 65.61.137.117 ()\tStatus: Up",
+        "Host: 65.61.137.117 ()\tPorts: 80/open/tcp//http///",
+        "# Nmap done at Sun May 31 23:46:02 2026 -- 3 IP addresses (3 hosts up) scanned in 0.97 seconds"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+10.0.22.3                  : ok=4    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+10.0.22.4                  : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

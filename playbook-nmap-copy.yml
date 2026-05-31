@@ -6,6 +6,9 @@
   become_method: sudo
   gather_facts: no
 
+  vars:
+    nmap_targets_file: /home/runner/targets.txt
+
   tasks:
     - name: Install NMAP
       ansible.builtin.apt:
@@ -16,12 +19,14 @@
     - name: Copy nmap targets list
       ansible.builtin.copy:
         src: ./files/targets.txt
-        dest: ~/targets.txt
+        dest: "{{ nmap_targets_file }}"
         force: yes
         mode: "0644"
+        owner: runner
+        group: runner
 
     - name: Run nmap
-      ansible.builtin.shell: "nmap -iL ~/targets.txt -p 80 -oG -"
+      ansible.builtin.shell: "nmap -iL {{ nmap_targets_file }} -p 80 -oG -"
       register: nmap_result
 
     - name: Nmap output
