@@ -1,0 +1,29 @@
+---
+- name: NMAP scan targets
+  hosts: hosts
+  remote_user: runner
+  become: true
+  become_method: sudo
+  gather_facts: no
+
+  tasks:
+    - name: Install NMAP
+      ansible.builtin.apt:
+        name: nmap
+        state: latest
+        update_cache: true
+
+    - name: Copy nmap targets list
+      ansible.builtin.copy:
+        src: ./files/targets.txt
+        dest: ~/targets.txt
+        force: yes
+        mode: "0644"
+
+    - name: Run nmap
+      ansible.builtin.shell: "nmap -iL ~/targets.txt -p 80 -oG -"
+      register: nmap_result
+
+    - name: Nmap output
+      ansible.builtin.debug:
+        msg: "{{ nmap_result.stdout_lines }}"
