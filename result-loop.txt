@@ -1,0 +1,87 @@
+
+PLAY [NMAP scan targets with loop] *********************************************
+
+TASK [Install NMAP] ************************************************************
+ok: [10.0.22.3]
+ok: [10.0.22.4]
+
+TASK [Run nmap for each target] ************************************************
+changed: [10.0.22.4] => (item=fast.com)
+changed: [10.0.22.4] => (item=www.psu.ru)
+changed: [10.0.22.3] => (item=fast.com)
+changed: [10.0.22.3] => (item=www.psu.ru)
+changed: [10.0.22.4] => (item=demo.testfire.net)
+changed: [10.0.22.3] => (item=demo.testfire.net)
+
+TASK [Print nmap scan results] *************************************************
+ok: [10.0.22.3] => (item={'changed': True, 'stdout': '# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:58 2026 as: nmap -p 80 -oG - fast.com\nHost: 184.84.54.190 (a184-84-54-190.deploy.static.akamaitechnologies.com)\tStatus: Up\nHost: 184.84.54.190 (a184-84-54-190.deploy.static.akamaitechnologies.com)\tPorts: 80/open/tcp//http///\n# Nmap done at Mon Jun  1 00:03:59 2026 -- 1 IP address (1 host up) scanned in 0.82 seconds', 'stderr': '', 'rc': 0, 'cmd': 'nmap fast.com -p 80 -oG -', 'start': '2026-06-01 00:03:58.560030', 'end': '2026-06-01 00:03:59.389228', 'delta': '0:00:00.829198', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'nmap fast.com -p 80 -oG -', '_uses_shell': True, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:58 2026 as: nmap -p 80 -oG - fast.com', 'Host: 184.84.54.190 (a184-84-54-190.deploy.static.akamaitechnologies.com)\tStatus: Up', 'Host: 184.84.54.190 (a184-84-54-190.deploy.static.akamaitechnologies.com)\tPorts: 80/open/tcp//http///', '# Nmap done at Mon Jun  1 00:03:59 2026 -- 1 IP address (1 host up) scanned in 0.82 seconds'], 'stderr_lines': [], 'failed': False, 'item': 'fast.com', 'ansible_loop_var': 'item'}) => {
+    "msg": [
+        "target: fast.com",
+        [
+            "# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:58 2026 as: nmap -p 80 -oG - fast.com",
+            "Host: 184.84.54.190 (a184-84-54-190.deploy.static.akamaitechnologies.com)\tStatus: Up",
+            "Host: 184.84.54.190 (a184-84-54-190.deploy.static.akamaitechnologies.com)\tPorts: 80/open/tcp//http///",
+            "# Nmap done at Mon Jun  1 00:03:59 2026 -- 1 IP address (1 host up) scanned in 0.82 seconds"
+        ]
+    ]
+}
+ok: [10.0.22.4] => (item={'changed': True, 'stdout': '# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:57 2026 as: nmap -p 80 -oG - fast.com\nHost: 23.223.161.184 (a23-223-161-184.deploy.static.akamaitechnologies.com)\tStatus: Up\nHost: 23.223.161.184 (a23-223-161-184.deploy.static.akamaitechnologies.com)\tPorts: 80/open/tcp//http///\n# Nmap done at Mon Jun  1 00:03:58 2026 -- 1 IP address (1 host up) scanned in 0.91 seconds', 'stderr': '', 'rc': 0, 'cmd': 'nmap fast.com -p 80 -oG -', 'start': '2026-06-01 00:03:57.708611', 'end': '2026-06-01 00:03:58.627102', 'delta': '0:00:00.918491', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'nmap fast.com -p 80 -oG -', '_uses_shell': True, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:57 2026 as: nmap -p 80 -oG - fast.com', 'Host: 23.223.161.184 (a23-223-161-184.deploy.static.akamaitechnologies.com)\tStatus: Up', 'Host: 23.223.161.184 (a23-223-161-184.deploy.static.akamaitechnologies.com)\tPorts: 80/open/tcp//http///', '# Nmap done at Mon Jun  1 00:03:58 2026 -- 1 IP address (1 host up) scanned in 0.91 seconds'], 'stderr_lines': [], 'failed': False, 'item': 'fast.com', 'ansible_loop_var': 'item'}) => {
+    "msg": [
+        "target: fast.com",
+        [
+            "# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:57 2026 as: nmap -p 80 -oG - fast.com",
+            "Host: 23.223.161.184 (a23-223-161-184.deploy.static.akamaitechnologies.com)\tStatus: Up",
+            "Host: 23.223.161.184 (a23-223-161-184.deploy.static.akamaitechnologies.com)\tPorts: 80/open/tcp//http///",
+            "# Nmap done at Mon Jun  1 00:03:58 2026 -- 1 IP address (1 host up) scanned in 0.91 seconds"
+        ]
+    ]
+}
+ok: [10.0.22.3] => (item={'changed': True, 'stdout': '# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:59 2026 as: nmap -p 80 -oG - www.psu.ru\nHost: 46.146.231.187 (lemonbro.ru)\tStatus: Up\nHost: 46.146.231.187 (lemonbro.ru)\tPorts: 80/open/tcp//http///\n# Nmap done at Mon Jun  1 00:04:00 2026 -- 1 IP address (1 host up) scanned in 0.34 seconds', 'stderr': '', 'rc': 0, 'cmd': 'nmap www.psu.ru -p 80 -oG -', 'start': '2026-06-01 00:03:59.654696', 'end': '2026-06-01 00:04:00.008104', 'delta': '0:00:00.353408', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'nmap www.psu.ru -p 80 -oG -', '_uses_shell': True, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:59 2026 as: nmap -p 80 -oG - www.psu.ru', 'Host: 46.146.231.187 (lemonbro.ru)\tStatus: Up', 'Host: 46.146.231.187 (lemonbro.ru)\tPorts: 80/open/tcp//http///', '# Nmap done at Mon Jun  1 00:04:00 2026 -- 1 IP address (1 host up) scanned in 0.34 seconds'], 'stderr_lines': [], 'failed': False, 'item': 'www.psu.ru', 'ansible_loop_var': 'item'}) => {
+    "msg": [
+        "target: www.psu.ru",
+        [
+            "# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:59 2026 as: nmap -p 80 -oG - www.psu.ru",
+            "Host: 46.146.231.187 (lemonbro.ru)\tStatus: Up",
+            "Host: 46.146.231.187 (lemonbro.ru)\tPorts: 80/open/tcp//http///",
+            "# Nmap done at Mon Jun  1 00:04:00 2026 -- 1 IP address (1 host up) scanned in 0.34 seconds"
+        ]
+    ]
+}
+ok: [10.0.22.4] => (item={'changed': True, 'stdout': '# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:58 2026 as: nmap -p 80 -oG - www.psu.ru\nHost: 46.146.231.187 (lemonbro.ru)\tStatus: Up\nHost: 46.146.231.187 (lemonbro.ru)\tPorts: 80/open/tcp//http///\n# Nmap done at Mon Jun  1 00:03:59 2026 -- 1 IP address (1 host up) scanned in 0.33 seconds', 'stderr': '', 'rc': 0, 'cmd': 'nmap www.psu.ru -p 80 -oG -', 'start': '2026-06-01 00:03:58.911373', 'end': '2026-06-01 00:03:59.256896', 'delta': '0:00:00.345523', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'nmap www.psu.ru -p 80 -oG -', '_uses_shell': True, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:58 2026 as: nmap -p 80 -oG - www.psu.ru', 'Host: 46.146.231.187 (lemonbro.ru)\tStatus: Up', 'Host: 46.146.231.187 (lemonbro.ru)\tPorts: 80/open/tcp//http///', '# Nmap done at Mon Jun  1 00:03:59 2026 -- 1 IP address (1 host up) scanned in 0.33 seconds'], 'stderr_lines': [], 'failed': False, 'item': 'www.psu.ru', 'ansible_loop_var': 'item'}) => {
+    "msg": [
+        "target: www.psu.ru",
+        [
+            "# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:58 2026 as: nmap -p 80 -oG - www.psu.ru",
+            "Host: 46.146.231.187 (lemonbro.ru)\tStatus: Up",
+            "Host: 46.146.231.187 (lemonbro.ru)\tPorts: 80/open/tcp//http///",
+            "# Nmap done at Mon Jun  1 00:03:59 2026 -- 1 IP address (1 host up) scanned in 0.33 seconds"
+        ]
+    ]
+}
+ok: [10.0.22.3] => (item={'changed': True, 'stdout': '# Nmap 7.94SVN scan initiated Mon Jun  1 00:04:00 2026 as: nmap -p 80 -oG - demo.testfire.net\nHost: 65.61.137.117 ()\tStatus: Up\nHost: 65.61.137.117 ()\tPorts: 80/open/tcp//http///\n# Nmap done at Mon Jun  1 00:04:00 2026 -- 1 IP address (1 host up) scanned in 0.54 seconds', 'stderr': '', 'rc': 0, 'cmd': 'nmap demo.testfire.net -p 80 -oG -', 'start': '2026-06-01 00:04:00.274737', 'end': '2026-06-01 00:04:00.827159', 'delta': '0:00:00.552422', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'nmap demo.testfire.net -p 80 -oG -', '_uses_shell': True, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['# Nmap 7.94SVN scan initiated Mon Jun  1 00:04:00 2026 as: nmap -p 80 -oG - demo.testfire.net', 'Host: 65.61.137.117 ()\tStatus: Up', 'Host: 65.61.137.117 ()\tPorts: 80/open/tcp//http///', '# Nmap done at Mon Jun  1 00:04:00 2026 -- 1 IP address (1 host up) scanned in 0.54 seconds'], 'stderr_lines': [], 'failed': False, 'item': 'demo.testfire.net', 'ansible_loop_var': 'item'}) => {
+    "msg": [
+        "target: demo.testfire.net",
+        [
+            "# Nmap 7.94SVN scan initiated Mon Jun  1 00:04:00 2026 as: nmap -p 80 -oG - demo.testfire.net",
+            "Host: 65.61.137.117 ()\tStatus: Up",
+            "Host: 65.61.137.117 ()\tPorts: 80/open/tcp//http///",
+            "# Nmap done at Mon Jun  1 00:04:00 2026 -- 1 IP address (1 host up) scanned in 0.54 seconds"
+        ]
+    ]
+}
+ok: [10.0.22.4] => (item={'changed': True, 'stdout': '# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:59 2026 as: nmap -p 80 -oG - demo.testfire.net\nHost: 65.61.137.117 ()\tStatus: Up\nHost: 65.61.137.117 ()\tPorts: 80/open/tcp//http///\n# Nmap done at Mon Jun  1 00:04:00 2026 -- 1 IP address (1 host up) scanned in 0.50 seconds', 'stderr': '', 'rc': 0, 'cmd': 'nmap demo.testfire.net -p 80 -oG -', 'start': '2026-06-01 00:03:59.550941', 'end': '2026-06-01 00:04:00.059373', 'delta': '0:00:00.508432', 'msg': '', 'invocation': {'module_args': {'_raw_params': 'nmap demo.testfire.net -p 80 -oG -', '_uses_shell': True, 'expand_argument_vars': True, 'stdin_add_newline': True, 'strip_empty_ends': True, 'argv': None, 'chdir': None, 'executable': None, 'creates': None, 'removes': None, 'stdin': None}}, 'stdout_lines': ['# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:59 2026 as: nmap -p 80 -oG - demo.testfire.net', 'Host: 65.61.137.117 ()\tStatus: Up', 'Host: 65.61.137.117 ()\tPorts: 80/open/tcp//http///', '# Nmap done at Mon Jun  1 00:04:00 2026 -- 1 IP address (1 host up) scanned in 0.50 seconds'], 'stderr_lines': [], 'failed': False, 'item': 'demo.testfire.net', 'ansible_loop_var': 'item'}) => {
+    "msg": [
+        "target: demo.testfire.net",
+        [
+            "# Nmap 7.94SVN scan initiated Mon Jun  1 00:03:59 2026 as: nmap -p 80 -oG - demo.testfire.net",
+            "Host: 65.61.137.117 ()\tStatus: Up",
+            "Host: 65.61.137.117 ()\tPorts: 80/open/tcp//http///",
+            "# Nmap done at Mon Jun  1 00:04:00 2026 -- 1 IP address (1 host up) scanned in 0.50 seconds"
+        ]
+    ]
+}
+
+PLAY RECAP *********************************************************************
+10.0.22.3                  : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+10.0.22.4                  : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

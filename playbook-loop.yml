@@ -1,0 +1,26 @@
+---
+- name: NMAP scan targets with loop
+  hosts: hosts
+  remote_user: runner
+  become: true
+  become_method: sudo
+  gather_facts: no
+
+  tasks:
+    - name: Install NMAP
+      ansible.builtin.apt:
+        name: nmap
+        state: latest
+        update_cache: true
+
+    - name: Run nmap for each target
+      ansible.builtin.shell: "nmap {{ item }} -p 80 -oG -"
+      loop: "{{ lookup('file', './files/targets.txt').splitlines() }}"
+      register: scan_results
+
+    - name: Print nmap scan results
+      ansible.builtin.debug:
+        msg:
+          - "target: {{ item.item}}"
+          - "{{ item.stdout_lines }}"
+      loop: "{{ scan_results.results }}"
